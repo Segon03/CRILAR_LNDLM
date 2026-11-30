@@ -455,3 +455,11 @@ img{max-width:100%}
 .visor__flecha{position:fixed;top:50%;z-index:2;width:46px;height:46px;margin-top:-23px;border-radius:50%;border:1px solid var(--oro);background:rgba(5,8,20,.8);color:var(--oro);font-size:1.8rem;line-height:1;cursor:pointer}
 .visor__ant{left:10px}.visor__sig{right:10px}
 .visor__pista{position:fixed;left:50%;bottom:10px;z-index:2;transform:translateX(-50%);margin:0;padding:.35rem .8rem;border-radius:999px;background:rgba(5,8,20,.8);color:var(--papel);font-size:.85rem;white-space:nowrap}
+
+/* ---------- Mensaje de cierre en la portada ---------- */
+.cierre{display:grid;gap:1rem;justify-items:center;width:100%;margin-top:.4rem;text-align:center}
+.cierre__gracias{margin:0;max-width:34em;font-family:var(--f-titulo);font-size:clamp(1.1rem,3vw,1.4rem);line-height:1.4;color:var(--papel)}
+.cierre__cifras{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.4rem,2vw,.9rem);width:min(100%,420px)}
+.cierre__nota,.cierre__despedida{margin:0;max-width:34em;font-family:var(--f-titulo);font-style:italic;font-size:1.05rem;line-height:1.45;color:var(--luna-2)}
+.cierre__despedida{font-style:normal;color:var(--papel)}
+.cierre__destacado{margin:.3rem 0 0;padding:.7rem 1.3rem;border:1px solid rgba(253,190,15,.6);border-radius:4px;background:rgba(8,14,34,.55);font-family:var(--f-versal);font-size:clamp(1.05rem,3.4vw,1.45rem);letter-spacing:.06em;line-height:1.3;color:var(--oro);text-shadow:0 0 22px rgba(253,190,15,.35)}

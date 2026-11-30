@@ -20,6 +20,8 @@
    sorteo.inicio / sorteo.cierre  desde y hasta cuándo está abierto el formulario (hora del servidor)
    intro        pantalla de bienvenida: segundos que permanece, indicaciones y botón
    evento.apertura  fecha y hora en que se habilita la visita (antes se ve la cuenta regresiva)
+   evento.cierre    con "activo": true la portada muestra solo el mensaje de cierre;
+                    con "activo": false vuelve la visita. El equipo puede entrar igual con ?visita=1
    sonido       archivos de audio, volúmenes (0 a 1) y texto de créditos que se muestra al pie
 
    Para mover los puntos con el mouse: abrí el sitio con ?editar=1 al final
@@ -32,7 +34,19 @@ window.MUESTRA = {
     "institucion": "CRILAR",
     "apertura": "2026-11-27T18:00:00-03:00",
     "aperturaTexto": "La visita se abre el viernes 27 de noviembre a las 18:00 h.",
-    "aperturaNota": "Si dejás esta página abierta, la visita se habilita sola a esa hora."
+    "aperturaNota": "Si dejás esta página abierta, la visita se habilita sola a esa hora.",
+    "cierre": {
+      "activo": true,
+      "agradecimiento": "Muchas gracias a todos los visitantes de la experiencia virtual de La Noche de los Museos del CRILAR - CONICET.",
+      "cifras": [
+        {"numero": "+600", "texto": "visitantes"},
+        {"numero": "15", "texto": "provincias"},
+        {"numero": "8", "texto": "países"}
+      ],
+      "cifrasNota": "disfrutaron de este recorrido nocturno.",
+      "despedida": "Los esperamos en una próxima edición de esta noche de puertas abiertas.",
+      "destacado": "Felicitamos a la ganadora del sorteo"
+    }
   },
   "intro": {
     "segundos": 9,

@@ -9,6 +9,8 @@
      ?previa=1   entra igual antes de la apertura y lo recuerda en ese navegador
      ?previa=0   vuelve a mostrar la cuenta regresiva en ese navegador
      ?cuenta=30  prueba la cuenta regresiva: abre en 30 segundos
+   Cierre: con evento.cierre.activo la portada muestra solo el agradecimiento.
+     ?visita=1   entra igual a la visita mientras el cierre está activo
    ===================================================================== */
 (() => {
   'use strict';
@@ -131,7 +133,33 @@
     }
   }
 
+  /* ---------- mensaje de cierre (evento.cierre.activo) ---------- */
+  function mostrarCierre(k) {
+    const poner = (id, t) => { const n = document.getElementById(id); if (n) { n.textContent = t || ''; n.hidden = !t; } };
+    const titulo = document.getElementById('intro-titulo');
+    if (titulo && D.evento && D.evento.nombre) titulo.textContent = D.evento.nombre;
+    const sub = document.getElementById('intro-sub');
+    if (sub && D.evento && D.evento.subtitulo) sub.textContent = D.evento.subtitulo;
+    poner('cierre-gracias', k.agradecimiento);
+    poner('cierre-nota', k.cifrasNota);
+    poner('cierre-despedida', k.despedida);
+    poner('cierre-destacado', k.destacado);
+    const cifras = document.getElementById('cierre-cifras');
+    (k.cifras || []).forEach((c) => {
+      const d = document.createElement('div');
+      d.className = 'cuenta__celda';
+      const b = document.createElement('b'); b.textContent = c.numero;
+      const s = document.createElement('span'); s.textContent = c.texto;
+      d.append(b, s); cifras.appendChild(d);
+    });
+    cargando.querySelector('.intro').classList.add('intro--espera', 'intro--cierre');
+    document.getElementById('cierre').hidden = false;
+  }
+
+  const cierre = D.evento && D.evento.cierre;
+  const verVisita = params.has('visita') || params.has('escena') || params.has('editar');
   const esperar = Number.isFinite(objetivo) && (prueba || !previa) && objetivo > Date.now();
-  if (esperar) mostrarCuenta();
+  if (cierre && cierre.activo && !verVisita) mostrarCierre(cierre);
+  else if (esperar) mostrarCuenta();
   else iniciarVisita();
 })();

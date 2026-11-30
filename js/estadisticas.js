@@ -10,7 +10,7 @@
    el propio navegador. Cualquier fallo se ignora: nunca afecta la visita.
 
    No se cuentan:
-     ?previa, ?cuenta, ?editar   accesos de prueba del equipo
+     ?previa, ?cuenta, ?editar, ?visita   accesos de prueba del equipo
      ?sinstats=1                 marca este navegador para no contarlo nunca
                                  (?sinstats=0 lo vuelve a contar)
      localhost o el archivo abierto con doble clic
@@ -25,7 +25,7 @@
   /* claves en el navegador, propias del micrositio */
   var CLAVE_SID = 'micrositio_est_visita', CLAVE_T = 'micrositio_est_ultimo';
   var CLAVE_VID = 'micrositio_est_visitante', CLAVE_EXCLUIR = 'micrositio_est_excluir';
-  var PARAMS_PRUEBA = ['previa', 'cuenta', 'editar'];
+  var PARAMS_PRUEBA = ['previa', 'cuenta', 'editar', 'visita'];
 
   var NADA = { getItem: function () { return null; }, setItem: function () {} };
 
